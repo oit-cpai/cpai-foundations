@@ -8,8 +8,8 @@
 
 | 問 | 解答 | できなかったら |
 |---|---|---|
-| A1 | $AB$ は $3 \times 4$。 $BA$ は計算できない($B$ の列の数 4 と $A$ の行の数 3 が合わない) | M1 §3 |
-| A2 | $a^\top b = 1\cdot3 + 2\cdot0 + (-1)\cdot2 = 1$、 $\lVert a \rVert = \sqrt{1+4+1} = \sqrt{6}$ | M1 §2 |
+| A1 | $AB$ は $3 \times 4$ 。 $BA$ は計算できない($B$ の列の数 4 と $A$ の行の数 3 が合わない) | M1 §3 |
+| A2 | $a^\top b = 1\cdot3 + 2\cdot0 + (-1)\cdot2 = 1$ 、 $\lVert a \rVert = \sqrt{1+4+1} = \sqrt{6}$ | M1 §2 |
 | A3 | $(1\cdot3 + 2\cdot1,\; 0\cdot3 + (-1)\cdot1)^\top = (5, -1)^\top$ | M1 §3 |
 | A4 | $0 \cdot \tfrac{3}{6} + 3 \cdot \tfrac{2}{6} + 6 \cdot \tfrac{1}{6} = 2$ | M2 §1〜2 |
 | A5 | $2/5$ (下の説明を読む) | M2 §4・§5 |

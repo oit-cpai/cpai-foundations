@@ -51,9 +51,9 @@ Colab で開いたら、「ドライブにコピーを保存」してから編�
 
 時刻 $t$ の本当の位置を $p(t) = p_0 + v t$ とする。未知数は初期位置 $p_0$ と速度 $v$ の2つである。時刻 $t_i$ に測った位置を $y_i$ 、測定の誤差を $\varepsilon_i$ とすると、
 
-$$
+```math
 y_i = p_0 + v t_i + \varepsilon_i \qquad (i = 1, \dots, n)
-$$
+```
 
 と書ける。この簡単なモデルだけで、連立方程式、最小二乗法、線形独立、ランク、二次形式、固有値、SVD まで話を進められる。
 
@@ -80,29 +80,29 @@ $$
 
 ### 2.2 行列で書く
 
-$$
+```math
 \theta = \begin{pmatrix} p_0 \\ v \end{pmatrix}, \qquad
 A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}, \qquad
 y = \begin{pmatrix} 1 \\ 2 \\ 4 \\ 5 \end{pmatrix}
-$$
+```
 
 とおくと、観測のモデルは $y = A\theta + \varepsilon$ になる。 $A$ は $4 \times 2$ の行列で、2つのパラメータ(初期位置と速度)から、4つの時刻の予測位置への変換を表す。 $A$ の1列目は「初期位置が1増えると、すべての時刻の位置が1増える」、2列目は「速度が1増えると、時刻 $t_i$ の位置が $t_i$ 増える」ことを表している。
 
 残差を $r = y - A\theta$ とし、その2乗和
 
-$$
+```math
 J(\theta) = \lVert y - A\theta \rVert^2 = \sum_{i=1}^{4} (y_i - p_0 - v t_i)^2
-$$
+```
 
 を最小にする。M4 §3 と同じように、勾配を 0 とおくと正規方程式 $`A^\top A\, \hat{\theta} = A^\top y`$ が得られる。
 
 <details>
 <summary>答えの確かめ(自分で解いてから開く)</summary>
 
-$$
+```math
 A^\top A = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}, \qquad
 A^\top y = \begin{pmatrix} 12 \\ 25 \end{pmatrix}
-$$
+```
 
 なので、 $\hat p_0 = 0.9$ m、 $\hat v = 1.4$ m/s。
 
@@ -141,9 +141,9 @@ $$
 
 測る回数は4回のまま、4回とも時刻 $t = 1$ s に測ったとする。同じ状態を繰り返し測ったことになる。初期位置と速度の関係だけを見る思考実験として、測った値は課題1と同じ $1, 2, 4, 5$ を使ってよい。
 
-$$
+```math
 A_{\mathrm{same}} = \begin{pmatrix} 1 & 1 \\ 1 & 1 \\ 1 & 1 \\ 1 & 1 \end{pmatrix}
-$$
+```
 
 1. 2つの列ベクトルは線形独立か。 $A_{\mathrm{same}}$ のランクはいくつか(`np.linalg.matrix_rank`)
 2. この観測から決められる量は何か
@@ -179,17 +179,17 @@ $$
 
 $J$ を展開すると
 
-$$
+```math
 J(\theta) = \theta^\top A^\top A\, \theta - 2\, \theta^\top A^\top y + y^\top y
-$$
+```
 
 となる。 $\theta$ について2次の項 $\theta^\top (A^\top A) \theta$ を**二次形式**といい、その形を決めるのは対称行列 $A^\top A$ である。 $J$ のヘッセ行列(2階微分を並べた行列)は $H = 2A^\top A$ である( $J$ に $1/2$ を掛けて定義する本では $H = A^\top A$ になる)。
 
 どんなベクトル $z$ についても
 
-$$
+```math
 z^\top A^\top A\, z = \lVert Az \rVert^2 \ge 0
-$$
+```
 
 なので、 $A^\top A$ はいつも**半正定値**である。さらに $A$ の列が線形独立なら、 $z \neq 0$ のとき $Az \neq 0$ なので**正定値**になる。対称行列が正定値であることと、固有値がすべて正であることは同じである。
 
@@ -204,7 +204,7 @@ $$
 <details>
 <summary>答えの確かめ</summary>
 
-- 課題1: $A^\top A = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}$ の固有値は $9 \pm \sqrt{61}$(約 16.8 と 1.19)。楕円の長軸は、小さい固有値の固有ベクトルの方向(誤差が変わりにくい方向)に伸びる
+- 課題1: $`A^\top A = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}`$ の固有値は $9 \pm \sqrt{61}$(約 16.8 と 1.19)。楕円の長軸は、小さい固有値の固有ベクトルの方向(誤差が変わりにくい方向)に伸びる
 - 課題2: $`A_{\mathrm{same}}^\top A_{\mathrm{same}} = \begin{pmatrix} 4 & 4 \\ 4 & 4 \end{pmatrix}`$ の固有値は 8 と 0(ヘッセ行列では 16 と 0)。固有値 0 の固有ベクトルは $(1, -1)^\top$ の方向で、「初期位置を増やし、同じだけ速度を減らす」方向である。時刻 1 s の位置が変わらないので、誤差も変わらない
 
 </details>
@@ -224,9 +224,9 @@ $$
 
 本当の初期位置と速度(例: $p_0 = 1$ m、 $v = 1.4$ m/s)、観測の回数、位置の測定誤差の大きさ(例:標準偏差 0.2 m の正規分布)はそろえる。それぞれの時刻で
 
-$$
+```math
 y_i = p_0^{\mathrm{true}} + v^{\mathrm{true}} t_i + \varepsilon_i
-$$
+```
 
 に従ってデータを作る(`np.random.default_rng(seed)`)。
 
